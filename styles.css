@@ -398,3 +398,5 @@ dialog::backdrop { background: #12121273; backdrop-filter: blur(6px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.credit { font-weight: 700; color: var(--accent); }
+.credit:hover { text-decoration: underline; }
