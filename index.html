@@ -3,47 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3ece1">
+  <meta name="theme-color" content="#f7f2ea">
   <meta name="description" content="Жайлуу Үй — Ноокат үчүн кыргызча жана орусча эмерек каталогу.">
   <title>Жайлуу Үй — Эмерек каталогу</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/Lora.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script defer src="./shop.js"></script>
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script defer src="./shop.js?v=3"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L4 20l.9-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8c-.6 2.4 2.7 5.8 5.1 5.7l1.2-1.1M9 8l1 1.2M15.3 12.6l-1.3-.7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  </svg>
   <a class="skip" href="#main" data-i="skip">Мазмунга өтүү</a>
-  <header class="top shell">
-    <a href="#" class="brand">
-      <img src="./assets/mark.svg" width="36" height="36" alt="">
-      <span data-brand translate="no">Жайлуу Үй</span>
-    </a>
-    <a href="#catalog" class="top-catalog" data-i="catalog">Каталог</a>
-    <div class="top-actions">
-      <div class="languages" role="group" data-label="language">
-        <button type="button" data-lang="ky" aria-label="Кыргызча" aria-pressed="true">KG</button>
-        <button type="button" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+
+  <header class="top">
+    <div class="top-inner shell">
+      <a href="#" class="brand"><img src="./assets/mark.svg" width="38" height="38" alt=""><span data-brand translate="no">Жайлуу Үй</span></a>
+      <nav class="top-nav" data-label="menu">
+        <a href="#rooms" data-i="navRooms">Түрлөрү</a>
+        <a href="#catalog" data-i="catalog">Каталог</a>
+        <a href="#how" data-i="navHow">Буйрутма</a>
+        <a href="#faq" data-i="navFaq">Суроолор</a>
+      </nav>
+      <div class="top-actions">
+        <div class="languages" role="group" data-label="language">
+          <button type="button" data-lang="ky" aria-label="Кыргызча" aria-pressed="true">KG</button>
+          <button type="button" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        </div>
+        <button type="button" class="basket-button" data-open-cart>
+          <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="basket-label" data-i="cart">Себет</span><span class="basket-count" id="basket-count">0</span>
+        </button>
       </div>
-      <button type="button" class="basket-button" data-open-cart>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span class="basket-label" data-i="cart">Себет</span><span class="basket-count" id="basket-count">0</span>
-      </button>
     </div>
   </header>
+
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="hero-location" data-i="location">Ноокат</span>
-        <h1 id="hero-title" data-brand translate="no">Жайлуу Үй</h1>
-        <p data-i="heroText">Үйүңүзгө жылуулук кошкон эмеректер. Ноокат үчүн эмерек каталогу.</p>
-        <a class="primary hero-link" href="#catalog"><span data-i="browse">Каталогду көрүү</span><span aria-hidden="true">↓</span></a>
+        <h1 id="hero-title" data-i="heroTitle">Үйүңүзгө жылуулук кошкон эмеректер.</h1>
+        <p data-i="heroText">Ноокат үчүн диван, керебет, шкаф жана үстөлдөр.</p>
+        <a class="primary big" href="#catalog"><span data-i="browse">Каталогду көрүү</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="hero-media">
         <img src="./assets/hero.jpg" width="1536" height="1024" fetchpriority="high" alt="" data-alt="heroAlt">
+        <button type="button" class="hero-product" id="hero-product"></button>
       </div>
     </section>
-    <div class="ornament shell" aria-hidden="true"></div>
+
+    <section class="rooms shell" id="rooms" aria-labelledby="rooms-title">
+      <h2 id="rooms-title" data-i="roomsTitle">Эмнени издеп жатасыз?</h2>
+      <div class="room-grid" id="room-grid"></div>
+    </section>
+
     <section class="catalog shell" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div><h2 id="catalog-title" tabindex="-1" data-i="catalogTitle">Эмеректер</h2><p data-i="catalogText">Конок бөлмөсүнөн уктоочу бөлмөгө чейин.</p></div>
@@ -54,7 +75,7 @@
         <div class="search-sort">
           <label class="search">
             <span class="sr-only" data-i="search">Аталышы боюнча издөө</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
             <input id="query" name="query" type="search" autocomplete="off" data-placeholder="searchPlaceholder">
           </label>
           <label class="sort">
@@ -70,37 +91,65 @@
         <button type="button" class="secondary" id="reset" data-i="reset">Чыпкаларды тазалоо</button>
       </div>
     </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <h2 id="how-title" data-i="howTitle">Буйрутма — үч кадам</h2>
+        <ol class="steps">
+          <li><span class="step-num">1</span><h3 data-i="s1t">Тандаңыз</h3><p data-i="s1p"></p></li>
+          <li><span class="step-num">2</span><h3 data-i="s2t">Текшериңиз</h3><p data-i="s2p"></p></li>
+          <li><span class="step-num">3</span><h3 data-i="s3t">Жөнөтүңүз</h3><p data-i="s3p"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq shell" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i="faqTitle">Көп берилүүчү суроолор</h2>
+      <div class="faq-list">
+        <details><summary><span data-i="q1"></span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a1"></p></details>
+        <details><summary><span data-i="q2"></span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a2"></p></details>
+        <details><summary><span data-i="q3"></span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a3"></p></details>
+        <details><summary><span data-i="q4"></span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="a4"></p></details>
+      </div>
+    </section>
+
+    <section class="cta shell">
+      <div class="cta-card">
+        <div><h2 data-i="ctaTitle">Суроо барбы?</h2><p data-i="ctaText"></p></div>
+        <a class="primary light big" id="cta-whatsapp" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i="ctaButton">WhatsApp'ка жазуу</span></a>
+      </div>
+    </section>
   </main>
+
   <footer class="footer">
     <div class="shell footer-inner">
-      <div class="brand"><img src="./assets/mark.svg" width="36" height="36" alt=""><span data-brand translate="no">Жайлуу Үй</span></div>
+      <div class="brand"><img src="./assets/mark.svg" width="38" height="38" alt=""><span data-brand translate="no">Жайлуу Үй</span></div>
       <p data-i="footer">Ноокат · Эмерек каталогу</p>
       <a href="#catalog" data-i="browse">Каталогду көрүү</a>
     </div>
   </footer>
-  <dialog id="product-dialog" aria-labelledby="product-title">
-    <div class="dialog-header"><h2 id="product-title"></h2><button class="icon-button close" type="button" data-close data-label="close" autofocus>×</button></div>
-    <div class="detail" id="product-detail"></div>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+    <button class="close-x" type="button" data-close data-label="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div id="product-detail"></div>
   </dialog>
-  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
-    <div class="dialog-header"><h2 id="cart-title" data-i="cart">Себет</h2><button class="icon-button close" type="button" data-close data-label="close" autofocus>×</button></div>
-    <div class="cart-content">
-      <div class="cart-selection">
-        <p class="cart-item-count" id="cart-item-count"></p>
-        <div id="cart-items"></div>
-        <button type="button" class="secondary" id="continue-shopping" data-i="continueShopping" hidden>Каталогго кайтуу</button>
-      </div>
-      <div class="cart-summary" id="cart-summary" hidden>
-        <h3 data-i="orderSummary">Буйрутма</h3>
-        <div class="total"><span data-i="total">Жалпы сумма</span><strong id="total" aria-live="polite"></strong></div>
-        <a class="primary full" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L4 20l.9-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8c-.6 2.4 2.7 5.8 5.1 5.7l1.2-1.1M9 8l1 1.2M15.3 12.6l-1.3-.7"/></svg>
-          <span data-i="whatsapp">WhatsApp аркылуу буйрутма берүү</span>
-        </a>
-        <p class="notice" id="order-note" data-i="orderNote" hidden>Даяр буйрутма WhatsApp чатында ачылат.</p>
-      </div>
+
+  <dialog id="cart-dialog" class="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <div><h2 id="cart-title" data-i="cart">Себет</h2><p class="cart-item-count" id="cart-item-count"></p></div>
+      <button class="close-x" type="button" data-close data-label="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div id="cart-items"></div>
+      <button type="button" class="secondary" id="continue-shopping" data-i="continueShopping" hidden>Каталогго кайтуу</button>
+    </div>
+    <div class="drawer-foot" id="cart-summary" hidden>
+      <div class="total"><span data-i="total">Жалпы сумма</span><strong id="total" aria-live="polite"></strong></div>
+      <a class="primary full big" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i="whatsapp">WhatsApp аркылуу буйрутма берүү</span></a>
+      <p class="notice" id="order-note" data-i="orderNote" hidden>Даяр буйрутма WhatsApp чатында ачылат.</p>
     </div>
   </dialog>
+
   <div class="toast" id="toast" role="status"></div>
   <noscript><p class="shell">Каталогду колдонуу үчүн JavaScript иштеши керек. Для работы каталога включите JavaScript.</p></noscript>
 </body>
