@@ -1,137 +1,134 @@
 "use strict";
 
 // Товары каталога. Фото: Pexels (бесплатная лицензия), список — в SOURCES.md.
-// Для каждого товара: cover — обложка карточки; gallery — виды для окна товара
-// (main — общий вид, angle — другой ракурс той же съёмки, detail — крупный план, texture — материал крупно).
-// src — полный размер (до 2000 px, для увеличения), mid — 1200 px (для показа), thumb — 240 px (превью).
-const g = (id, kinds) => kinds.map((kind, i) => ({ kind, src: `p/${id}-${i + 1}.webp`, mid: `p/${id}-${i + 1}-m.webp`, thumb: `p/${id}-${i + 1}-t.webp` }));
+// cover — квадратная обложка для карточки; photo — главное фото для окна товара.
 
 const shop = {
   name: "Жайлуу Үй",
   whatsapp: "996999170013",
   products: [
     {
-      id: "zumurut", category: "sofas", price: 64900, cover: "p/zumurut.webp", gallery: g("zumurut", ["main", "angle", "detail"]),
+      id: "zumurut", category: "sofas", price: 64900, cover: "p/zumurut.webp", photo: "p/zumurut-1-m.webp",
       size: "220 × 95 × 82", seats: 3,
       ky: ["Зумурут", "Зумурут велюр, жыгач буттар", "Тигилген отургучу жана ичке буттары бар бархат диван. Бөлмөнүн көркүн ачат.", "Зумурут жашыл"],
       ru: ["Зумурут", "Изумрудный велюр, деревянные ножки", "Бархатный диван со стёжкой на сиденье и тонкими ножками. Сразу становится главным в комнате.", "Изумрудно-зелёный"]
     },
     {
-      id: "arsa", category: "sofas", price: 38500, cover: "p/arsa.webp", gallery: g("arsa", ["main", "angle", "angle", "detail"]),
+      id: "arsa", category: "sofas", price: 38500, cover: "p/arsa.webp", photo: "p/arsa-1-m.webp",
       size: "205 × 92 × 86", seats: 3,
       ky: ["Арча", "Боз токулган кездеме, жыгач каркас", "Үч орундуу классикалык диван. Жумуру чыканак таянгычтары жана жумшак жаздыкчалары бар.", "Боз"],
       ru: ["Арча", "Серая рогожка, деревянный каркас", "Классический трёхместный диван с округлыми подлокотниками и мягкими подушками.", "Серый"]
     },
     {
-      id: "dobo", category: "sofas", price: 96500, cover: "p/dobo.webp", gallery: g("dobo", ["main", "angle", "angle", "angle", "detail"]),
+      id: "dobo", category: "sofas", price: 96500, cover: "p/dobo.webp", photo: "p/dobo-1-m.webp",
       size: "310 × 190 × 80", seats: 5,
       ky: ["Дөбө", "Кум түстүү кездеме, жумшак жаздыкчалар", "Чоң бурчтук диван. Конок бөлмөсүнүн ортосуна да, дубалдын жанына да ылайыктуу.", "Кум түсү"],
       ru: ["Дөбө", "Песочная рогожка, мягкие подушки", "Большой угловой диван. Встанет и у стены, и посреди гостиной.", "Песочный"]
     },
     {
-      id: "kerben", category: "sofas", price: 61200, cover: "p/kerben.webp", gallery: g("kerben", ["main", "angle", "angle", "detail"]),
+      id: "kerben", category: "sofas", price: 61200, cover: "p/kerben.webp", photo: "p/kerben-1-m.webp",
       size: "230 × 92 × 82", seats: 3,
       ky: ["Кербен", "Кызгылт велюр", "Велюр менен капталган назик диван. Жарык бөлмөгө жакшы жарашат.", "Кызгылт"],
       ru: ["Кербен", "Пудровый велюр", "Нежный диван в бархатистом велюре. Хорошо смотрится в светлой комнате.", "Пудровый"]
     },
     {
-      id: "salkyn", category: "sofas", price: 89900, cover: "p/salkyn.webp", gallery: g("salkyn", ["main", "detail", "texture"]),
+      id: "salkyn", category: "sofas", price: 89900, cover: "p/salkyn.webp", photo: "p/salkyn-1-m.webp",
       size: "280 × 190 × 84", seats: 5,
       ky: ["Салкын", "Ачык боз кездеме, алынма каптар", "Чоң бурчтук диван. Бүт үй-бүлө батат, каптарын алып жууса болот.", "Ачык боз"],
       ru: ["Салкын", "Светло-серая ткань, съёмные чехлы", "Большой угловой диван для всей семьи. Чехлы снимаются для стирки.", "Светло-серый"]
     },
     {
-      id: "jashyl", category: "armchairs", price: 18900, cover: "p/jashyl.webp", gallery: g("jashyl", ["main", "angle", "detail"]),
+      id: "jashyl", category: "armchairs", price: 18900, cover: "p/jashyl.webp", photo: "p/jashyl-1-m.webp",
       size: "82 × 78 × 84",
       ky: ["Жашыл", "Зумурут велюр", "Китеп окуу бурчуна ылайыктуу жумшак кресло.", "Зумурут"],
       ru: ["Жашыл", "Изумрудный велюр", "Мягкое кресло для уголка с книгами.", "Изумрудный"]
     },
     {
-      id: "asman", category: "armchairs", price: 23900, cover: "p/asman.webp", gallery: g("asman", ["main", "angle", "detail"]),
+      id: "asman", category: "armchairs", price: 23900, cover: "p/asman.webp", photo: "p/asman-1-m.webp",
       size: "80 × 85 × 105",
       ky: ["Асман", "Көк велюр, жыгач буттар", "Бийик «канаттуу» жөлөнгүчү бар кресло. Терезенин жанында эс алууга эң сонун.", "Көк"],
       ru: ["Асман", "Синий велюр, деревянные ножки", "Кресло с высокой спинкой-«ушами». Идеально для отдыха у окна.", "Синий"]
     },
     {
-      id: "gul", category: "armchairs", price: 16900, cover: "p/gul.webp", gallery: g("gul", ["main", "angle", "detail"]),
+      id: "gul", category: "armchairs", price: 16900, cover: "p/gul.webp", photo: "p/gul-1-m.webp",
       size: "72 × 75 × 78",
       ky: ["Гүл", "Кызгылт велюр, металл буттар", "Жумуру формалуу кичинекей кресло. Чакан бөлмөгө да батат.", "Кызгылт"],
       ru: ["Гүл", "Розовый велюр, металлические ножки", "Небольшое кресло округлой формы. Поместится даже в маленькой комнате.", "Розовый"]
     },
     {
-      id: "bakcha", category: "armchairs", price: 26400, cover: "p/bakcha.webp", gallery: g("bakcha", ["main", "angle", "detail"]),
+      id: "bakcha", category: "armchairs", price: 26400, cover: "p/bakcha.webp", photo: "p/bakcha-1-m.webp",
       size: "70 × 72 × 98",
       ky: ["Бакча", "Оюлган жыгач, ротанг, жалбыз велюр", "Ротанг жөлөнгүчү жана оюлган жыгач алкагы бар винтаж кресло.", "Жалбыз жашыл"],
       ru: ["Бакча", "Резное дерево, ротанг, мятный велюр", "Винтажное кресло с ротанговой спинкой и резной деревянной рамой.", "Мятный"]
     },
     {
-      id: "kok", category: "beds", price: 44800, cover: "p/kok.webp", gallery: g("kok", ["main", "angle", "angle", "angle", "detail"]),
+      id: "kok", category: "beds", price: 44800, cover: "p/kok.webp", photo: "p/kok-1-m.webp",
       size: "172 × 212 × 140", mattress: "160 × 200",
       ky: ["Көк", "Деңиз түстүү велюр, баскычтуу тигиш", "Бийик баш жагы баскычтар менен тигилген керебет.", "Деңиз көк"],
       ru: ["Кок", "Бирюзовый велюр, каретная стяжка", "Кровать с высоким изголовьем в каретной стяжке.", "Бирюзовый"]
     },
     {
-      id: "tun", category: "beds", price: 58900, cover: "p/tun.webp", gallery: g("tun", ["main", "angle", "detail"]),
+      id: "tun", category: "beds", price: 58900, cover: "p/tun.webp", photo: "p/tun-1-m.webp",
       size: "196 × 220 × 105", mattress: "180 × 200",
       ky: ["Түн", "Кара металл, жумшак отургуч", "Заманбап кара керебет, аяк жагында жумшак отургучу бар.", "Кара жана зайтун"],
       ru: ["Тун", "Чёрный металл, мягкая банкетка", "Современная тёмная кровать с банкеткой в изножье.", "Чёрный и оливковый"]
     },
     {
-      id: "ay", category: "beds", price: 47500, cover: "p/ay.webp", gallery: g("ay", ["main", "angle", "detail"]),
+      id: "ay", category: "beds", price: 47500, cover: "p/ay.webp", photo: "p/ay-1-m.webp",
       size: "176 × 215 × 120", mattress: "160 × 200",
       ky: ["Ай", "Кызгылт велюр, жумшак баш жагы", "Бийик жумшак баш жагы бар назик керебет.", "Кызгылт"],
       ru: ["Ай", "Пудровый велюр, мягкое изголовье", "Нежная кровать с высоким мягким изголовьем.", "Пудровый"]
     },
     {
-      id: "kol", category: "beds", price: 49900, cover: "p/kol.webp", gallery: g("kol", ["main", "angle", "detail"]),
+      id: "kol", category: "beds", price: 49900, cover: "p/kol.webp", photo: "p/kol-1-m.webp",
       size: "180 × 218 × 115", mattress: "160 × 200",
       ky: ["Көл", "Көк велюр, панелдүү баш жагы", "Баш жагы жумшак панелдерден турган, көк велюр менен капталган керебет.", "Көк"],
       ru: ["Көл", "Синий велюр, панельное изголовье", "Кровать в синем велюре с изголовьем из мягких панелей.", "Синий"]
     },
     {
-      id: "zaitun", category: "beds", price: 52300, cover: "p/zaitun.webp", gallery: g("zaitun", ["main", "angle", "detail"]),
+      id: "zaitun", category: "beds", price: 52300, cover: "p/zaitun.webp", photo: "p/zaitun-1-m.webp",
       size: "178 × 214 × 125", mattress: "160 × 200",
       ky: ["Зайтун", "Ак кездеме, тигилген баш жагы", "Тик тигилген ак баш жагы бар керебет.", "Ак"],
       ru: ["Зайтун", "Белая ткань, стёганое изголовье", "Кровать с белым изголовьем в вертикальную строчку.", "Белый"]
     },
     {
-      id: "kyr", category: "wardrobes", price: 72000, cover: "p/kyr.webp", gallery: g("kyr", ["main", "angle", "angle", "detail"]),
+      id: "kyr", category: "wardrobes", price: 72000, cover: "p/kyr.webp", photo: "p/kyr-1-m.webp",
       size: "300 × 60 × 240",
       ky: ["Кыр", "Кочкул боз панелдер, эмен текчелер, LED жарык", "Кийим бөлмөсү үчүн система: суурмалар, текчелер жана жарыгы бар илгичтер.", "Кочкул боз жана эмен"],
       ru: ["Кыр", "Графитовые панели, дубовые полки, LED-подсветка", "Система для гардеробной: ящики, полки и штанги с подсветкой.", "Графит и дуб"]
     },
     {
-      id: "eman", category: "wardrobes", price: 34600, cover: "p/eman.webp", gallery: g("eman", ["main", "angle", "detail"]),
+      id: "eman", category: "wardrobes", price: 34600, cover: "p/eman.webp", photo: "p/eman-1-m.webp",
       size: "180 × 45 × 220",
       ky: ["Эмен", "Беж ЛДСП, кара туткалар", "Ачык текчелери, суурмалары жана жабык эшиктери бар шкаф системасы.", "Беж"],
       ru: ["Эмен", "Бежевый ЛДСП, чёрные ручки", "Шкаф-система с открытыми полками, ящиками и закрытыми секциями.", "Бежевый"]
     },
     {
-      id: "akbulut", category: "wardrobes", price: 41300, cover: "p/akbulut.webp", gallery: g("akbulut", ["main", "detail", "texture"]),
+      id: "akbulut", category: "wardrobes", price: 41300, cover: "p/akbulut.webp", photo: "p/akbulut-1-m.webp",
       size: "160 × 58 × 230",
       ky: ["Ак булут", "Ак МДФ, айнек эшик", "Айнек эшиги, текчелери жана кийим илгичи бар ак шкаф.", "Ак"],
       ru: ["Ак Булут", "Белый МДФ, стеклянная дверь", "Белый шкаф со стеклянной дверцей, полками и штангой для одежды.", "Белый"]
     },
     {
-      id: "bereke", category: "tables", price: 29800, cover: "p/bereke.webp", gallery: g("bereke", ["main", "angle", "angle", "detail"]),
+      id: "bereke", category: "tables", price: 29800, cover: "p/bereke.webp", photo: "p/bereke-1-m.webp",
       size: "160 × 90 × 76",
       ky: ["Береке", "Жаңгак жыгачы", "Кочкул түстүү жыгач ашкана үстөлү. Алты кишиге ылайыктуу.", "Кочкул жаңгак"],
       ru: ["Береке", "Массив ореха", "Обеденный стол из тёмного дерева на шесть человек.", "Тёмный орех"]
     },
     {
-      id: "dastorkon", category: "tables", price: 36500, cover: "p/dastorkon.webp", gallery: g("dastorkon", ["main", "angle", "detail"]),
+      id: "dastorkon", category: "tables", price: 36500, cover: "p/dastorkon.webp", photo: "p/dastorkon-1-m.webp",
       size: "190 × 95 × 77",
       ky: ["Дасторкон", "Карагай жыгачы, кара буттар, отургуч", "Узун ашкана үстөлү жана ага окшош узун отургуч. Чоң үй-бүлө үчүн.", "Карагай жана кара"],
       ru: ["Дасторкон", "Сосна, чёрные ножки, скамья в комплекте", "Длинный обеденный стол со скамьёй в комплекте для большой семьи.", "Сосна и чёрный"]
     },
     {
-      id: "tash", category: "tables", price: 15400, cover: "p/tash.webp", gallery: g("tash", ["main", "detail", "texture"]),
+      id: "tash", category: "tables", price: 15400, cover: "p/tash.webp", photo: "p/tash-1-m.webp",
       size: "80 × 80 × 42",
       ky: ["Таш", "Жашыл мрамор, кара металл", "Жашыл мрамор үстү бар тегерек журнал үстөлү.", "Жашыл мрамор"],
       ru: ["Таш", "Зелёный мрамор, чёрный металл", "Круглый журнальный столик со столешницей из зелёного мрамора.", "Зелёный мрамор"]
     },
     {
-      id: "tegerek", category: "tables", price: 12700, cover: "p/tegerek.webp", gallery: g("tegerek", ["main", "detail", "texture"]),
+      id: "tegerek", category: "tables", price: 12700, cover: "p/tegerek.webp", photo: "p/tegerek-1-m.webp",
       size: "100 × 100 × 40",
       ky: ["Тегерек", "Ак МДФ, боёлгон буттар", "Жапыз, чоң тегерек үстөл. Конок бөлмөсүнө ылайыктуу.", "Ак жана көгүш"],
       ru: ["Тегерек", "Белый МДФ, окрашенные ножки", "Низкий большой круглый столик для гостиной.", "Белый и голубой"]

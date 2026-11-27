@@ -243,19 +243,6 @@ function card(product, index = 0) {
   const open = button("", "card-open", t.view(name), () => openProduct(product));
   const media = node("span", "card-media");
   media.append(image(product.cover, "", 600));
-  // При наведении — другой ракурс (грузится только при первом наведении)
-  const second = product.gallery.find(x => x.kind === "angle") ?? product.gallery.find(x => x.kind === "detail");
-  if (second) {
-    const alt = node("img", "card-alt");
-    alt.alt = ""; alt.decoding = "async";
-    media.append(alt);
-    open.addEventListener("pointerenter", () => { if (!alt.src) alt.src = asset(second.mid); }, { once: true });
-  }
-  const photos = product.gallery.length;
-  const badge = node("span", "card-photos");
-  badge.append(icon("i-camera"), document.createTextNode(String(photos)));
-  badge.setAttribute("aria-label", t.photoOf(photos, photos));
-  media.append(badge);
   const body = node("span", "card-body");
   body.append(node("span", "card-name", product[language][0]), node("span", "card-meta", product[language][1]));
   open.append(media, body);
@@ -322,116 +309,66 @@ function renderCatalog() {
 function openProduct(product) {
   activeProduct = product;
   detailQuantity = 1;
-  galleryIndex = 0;
   renderProduct();
   if (!productDialog.open) productDialog.showModal();
   $("#product-detail").scrollTop = 0;
 }
 
-const kindLabel = kind => ({ main: t.photo, angle: t.angle, detail: t.detailPhoto, texture: t.texture, dims: t.dims })[kind];
 const parseSize = size => size.split("×").map(v => Number(v.trim()));
 
-/* Схема размеров: коробка в изометрии с подписями ширины, глубины и высоты */
+/* Схема размеров: объёмная коробка с подписями ширины, глубины и высоты в сантиметрах */
 function dimsDrawing(p) {
   const [w, d, h] = parseSize(p.size);
-  const max = Math.max(w, d * 0.6, h);
-  const W = 230 * w / max, H = 170 * h / max, D = 120 * d / max;
-  const ox = 70, oy = 250;                      // левый нижний передний угол
-  const dx = D * 0.82, dy = -D * 0.48;          // смещение «в глубину»
-  const P = (x, y) => `${(x).toFixed(1)},${(y).toFixed(1)}`;
-  const front = [P(ox, oy), P(ox + W, oy), P(ox + W, oy - H), P(ox, oy - H)].join(" ");
-  const top = [P(ox, oy - H), P(ox + W, oy - H), P(ox + W + dx, oy - H + dy), P(ox + dx, oy - H + dy)].join(" ");
-  const side = [P(ox + W, oy), P(ox + W + dx, oy + dy), P(ox + W + dx, oy - H + dy), P(ox + W, oy - H)].join(" ");
-  const label = (x, y, text, cls, anchor = "middle") => `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${text}</text>`;
-  const svg = `<svg viewBox="0 0 440 300" aria-hidden="true">
-    <polygon class="f" points="${front}"/><polygon class="t" points="${top}"/><polygon class="s" points="${side}"/>
-    <line class="m" x1="${ox}" y1="${oy + 20}" x2="${ox + W}" y2="${oy + 20}"/>
-    <line class="m" x1="${ox - 20}" y1="${oy}" x2="${ox - 20}" y2="${oy - H}"/>
-    <line class="m" x1="${ox + W + 14}" y1="${oy + 8}" x2="${ox + W + 14 + dx}" y2="${oy + 8 + dy}"/>
-    ${label(ox + W / 2, oy + 42, w, "n w")}
-    ${label(ox - 28, oy - H / 2 + 6, h, "n h", "end")}
-    ${label(ox + W + 22 + dx / 2, oy + 4 + dy / 2, d, "n d", "start")}
+  const max = Math.max(w, d * 0.7, h);
+  const W = 250 * w / max, H = 170 * h / max, D = 130 * d / max;
+  const dx = D * 0.82, dy = -D * 0.48;              // смещение «в глубину»
+  const ox = 0, oy = 0;                             // левый нижний передний угол
+  const P = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  const poly = (cls, pts) => `<polygon class="${cls}" points="${pts.map(([x, y]) => P(x, y)).join(" ")}"/>`;
+  const line = (x1, y1, x2, y2) => `<line class="m" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  const tag = (x, y, text) => `<g class="tag" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-34" y="-15" width="68" height="30" rx="15"/><text y="5" text-anchor="middle">${text}</text></g>`;
+  // рамка рисунка точно по содержимому (с запасом под подписи)
+  const minX = ox - 22 - 36, maxX = Math.max(ox + W + dx, ox + W + 18 + dx / 2 + 36) + 6;
+  const minY = oy - H + dy - 6, maxY = oy + 22 + 18;
+  const pad = 14;
+  const svg = `<svg viewBox="${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + pad * 2).toFixed(1)} ${(maxY - minY + pad * 2).toFixed(1)}" aria-hidden="true">
+    <ellipse class="shadow" cx="${(ox + (W + dx) / 2).toFixed(1)}" cy="${(oy + dy / 2 + 6).toFixed(1)}" rx="${((W + dx) / 2 + 20).toFixed(1)}" ry="${(Math.abs(dy) / 2 + 14).toFixed(1)}"/>
+    ${poly("s", [[ox + W, oy], [ox + W + dx, oy + dy], [ox + W + dx, oy - H + dy], [ox + W, oy - H]])}
+    ${poly("t", [[ox, oy - H], [ox + W, oy - H], [ox + W + dx, oy - H + dy], [ox + dx, oy - H + dy]])}
+    ${poly("f", [[ox, oy], [ox + W, oy], [ox + W, oy - H], [ox, oy - H]])}
+    ${line(ox, oy + 22, ox + W, oy + 22)}
+    ${line(ox - 22, oy, ox - 22, oy - H)}
+    ${line(ox + W + 18, oy + 10, ox + W + 18 + dx, oy + 10 + dy)}
+    ${tag(ox + W / 2, oy + 22, w)}
+    ${tag(ox - 22, oy - H / 2, h)}
+    ${tag(ox + W + 18 + dx / 2, oy + 10 + dy / 2, d)}
   </svg>`;
-  const box = node("div", "dims");
-  box.setAttribute("role", "img");
+  const box = node("section", "dims-card");
   box.setAttribute("aria-label", `${t.dims}: ${t.width} ${w} ${t.cm}, ${t.depth} ${d} ${t.cm}, ${t.height} ${h} ${t.cm}`);
-  box.innerHTML = svg;
+  const head = node("div", "dims-head");
+  const title = node("h3", "");
+  title.append(icon("i-ruler"), document.createTextNode(t.dims));
+  head.append(title, node("span", "dims-unit", t.cm));
+  const drawing = node("div", "dims");
+  drawing.innerHTML = svg;
   const legend = node("div", "dims-legend");
-  [["w", t.width, w], ["d", t.depth, d], ["h", t.height, h]].forEach(([cls, text, value]) => {
-    const item = node("span", `dims-item ${cls}`);
+  [[t.width, w], [t.depth, d], [t.height, h]].forEach(([text, value]) => {
+    const item = node("div", "dims-item");
     item.append(node("b", "", `${value} ${t.cm}`), node("span", "", text));
     legend.append(item);
   });
-  box.append(legend);
+  box.append(head, drawing, legend);
   return box;
 }
 
-let galleryIndex = 0;
 function renderProduct() {
   const p = activeProduct;
   const [name, material, description, color] = p[language];
-  const views = [...p.gallery, { kind: "dims" }];
-  galleryIndex = Math.min(galleryIndex, views.length - 1);
 
-  const gallery = node("div", "gallery");
-  const stage = node("div", "stage");
-  const counter = node("span", "stage-count");
-  const zoomBtn = button([icon("i-zoom"), node("span", "", t.zoom)], "stage-zoom", "", () => openLightbox(p, photoIndex()));
-  const prev = button(icon("i-left"), "stage-nav stage-prev", t.prev, () => show(galleryIndex - 1));
-  const next = button(icon("i-right"), "stage-nav stage-next", t.next, () => show(galleryIndex + 1));
-  const thumbs = node("div", "thumbs");
-  thumbs.setAttribute("role", "group");
-  thumbs.setAttribute("aria-label", t.gallery);
-  const photoIndex = () => Math.min(galleryIndex, p.gallery.length - 1);
-
-  function show(index) {
-    galleryIndex = (index + views.length) % views.length;
-    const view = views[galleryIndex];
-    let content;
-    if (view.kind === "dims") {
-      content = dimsDrawing(p);
-    } else {
-      content = button("", "stage-photo", `${t.zoom}: ${name} — ${kindLabel(view.kind)}`, () => {
-        if (stage.dataset.swiped) return;
-        openLightbox(p, galleryIndex);
-      });
-      const img = image(view.mid, `${name} — ${kindLabel(view.kind)}`, 1200, false);
-      content.append(img);
-    }
-    stage.replaceChildren(content, counter, zoomBtn, prev, next);
-    counter.textContent = `${galleryIndex + 1} / ${views.length} · ${kindLabel(view.kind)}`;
-    zoomBtn.hidden = view.kind === "dims";
-    [...thumbs.children].forEach((th, i) => th.setAttribute("aria-pressed", i === galleryIndex));
-    // подгружаем соседний вид заранее
-    const neighbour = views[(galleryIndex + 1) % views.length];
-    if (neighbour.mid) { const pre = new Image(); pre.src = asset(neighbour.mid); }
-  }
-
-  views.forEach((view, i) => {
-    let th;
-    if (view.kind === "dims") {
-      th = button([icon("i-ruler"), node("span", "", t.dims)], "thumb thumb-dims", t.dims, () => show(i));
-    } else {
-      th = button(image(view.thumb, "", 120, false), "thumb", kindLabel(view.kind), () => show(i));
-    }
-    thumbs.append(th);
-  });
-
-  // свайп по фото на телефоне
-  let startX = null;
-  stage.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") startX = e.clientX; });
-  stage.addEventListener("pointerup", e => {
-    if (startX === null) return;
-    const dx = e.clientX - startX; startX = null;
-    if (Math.abs(dx) > 45) {
-      stage.dataset.swiped = "1";
-      setTimeout(() => { delete stage.dataset.swiped; }, 350);
-      show(galleryIndex + (dx < 0 ? 1 : -1));
-    }
-  });
-  stage.addEventListener("pointercancel", () => { startX = null; });
-  gallery.append(stage, thumbs, node("p", "gallery-hint", t.viewHint));
-  show(galleryIndex);
+  const visual = node("div", "detail-visual");
+  const photo = node("div", "detail-photo");
+  photo.append(image(p.photo, name, 1200, false));
+  visual.append(photo, dimsDrawing(p));
 
   const info = node("div", "detail-info");
   const title = node("h2", "detail-title", name);
@@ -454,7 +391,7 @@ function renderProduct() {
   info.append(node("span", "chip", t[p.category + "One"]), title, node("p", "detail-price", price(p.price)), node("p", "detail-text", description), specs);
 
   const top = node("div", "detail-top");
-  top.append(gallery, info);
+  top.append(visual, info);
   const parts = [top];
   const similarItems = shop.products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
   if (similarItems.length) {
@@ -500,148 +437,6 @@ function focusIn(scope, which) {
   const target = scope.querySelector(`[data-quantity="${which}"]`);
   (target && !target.disabled ? target : scope.querySelector("[data-quantity]:not(:disabled)"))?.focus();
 }
-
-/* ---------- просмотр фото на весь экран ---------- */
-const lightbox = $("#lightbox");
-const lbImg = $("#lb-img");
-const lbStage = $("#lb-stage");
-const lb = { p: null, i: 0, s: 1, tx: 0, ty: 0, pointers: new Map(), pinch: null, drag: null, moved: false, lastTap: 0 };
-const MAX_ZOOM = 4;
-
-function openLightbox(p, index) {
-  lb.p = p;
-  lb.i = Math.min(index, p.gallery.length - 1);
-  renderLightbox();
-  if (!lightbox.open) lightbox.showModal();
-}
-function renderLightbox() {
-  const item = lb.p.gallery[lb.i];
-  const name = lb.p[language][0];
-  resetZoom();
-  // сначала средний размер (уже загружен), затем полный — для чёткого увеличения
-  lbImg.src = asset(item.mid);
-  lbImg.alt = `${name} — ${kindLabel(item.kind)}`;
-  const full = new Image();
-  const wanted = asset(item.src);
-  full.onload = () => { if (lb.p.gallery[lb.i] === item) lbImg.src = wanted; };
-  full.src = wanted;
-  $("#lb-caption").textContent = `${name} · ${kindLabel(item.kind)}`;
-  $("#lb-count").textContent = `${lb.i + 1} / ${lb.p.gallery.length}`;
-  $("#lb-thumbs").replaceChildren(...lb.p.gallery.map((g2, i) => {
-    const th = button(image(g2.thumb, "", 120, false), "lb-thumb", kindLabel(g2.kind), () => { lb.i = i; renderLightbox(); });
-    th.setAttribute("aria-pressed", i === lb.i);
-    return th;
-  }));
-  $("#lb-prev").hidden = $("#lb-next").hidden = lb.p.gallery.length < 2;
-  $("#lb-zoom-out").disabled = true;
-}
-function stepLightbox(dir) {
-  lb.i = (lb.i + dir + lb.p.gallery.length) % lb.p.gallery.length;
-  renderLightbox();
-}
-function clampPan() {
-  const w = lbImg.offsetWidth * lb.s, h = lbImg.offsetHeight * lb.s;
-  const maxX = Math.max(0, (w - lbStage.clientWidth) / 2);
-  const maxY = Math.max(0, (h - lbStage.clientHeight) / 2);
-  lb.tx = Math.max(-maxX, Math.min(maxX, lb.tx));
-  lb.ty = Math.max(-maxY, Math.min(maxY, lb.ty));
-}
-function applyZoom(animate) {
-  clampPan();
-  lbImg.classList.toggle("animate", Boolean(animate));
-  lbImg.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.s})`;
-  lightbox.classList.toggle("is-zoomed", lb.s > 1.01);
-  $("#lb-zoom-out").disabled = lb.s <= 1.01;
-  $("#lb-zoom-in").disabled = lb.s >= MAX_ZOOM - 0.01;
-}
-function resetZoom() { lb.s = 1; lb.tx = 0; lb.ty = 0; applyZoom(false); }
-// масштаб вокруг точки (clientX/Y), чтобы место под пальцем/курсором оставалось на месте
-function zoomAt(newScale, clientX, clientY, animate) {
-  const r = lbStage.getBoundingClientRect();
-  const px = clientX - (r.left + r.width / 2), py = clientY - (r.top + r.height / 2);
-  const s = Math.max(1, Math.min(MAX_ZOOM, newScale));
-  lb.tx = px - (px - lb.tx) * (s / lb.s);
-  lb.ty = py - (py - lb.ty) * (s / lb.s);
-  lb.s = s;
-  if (s === 1) { lb.tx = 0; lb.ty = 0; }
-  applyZoom(animate);
-}
-function zoomCenter(factor) {
-  const r = lbStage.getBoundingClientRect();
-  zoomAt(lb.s * factor, r.left + r.width / 2, r.top + r.height / 2, true);
-}
-lbStage.addEventListener("wheel", e => { e.preventDefault(); zoomAt(lb.s * Math.exp(-e.deltaY * 0.0018), e.clientX, e.clientY, false); }, { passive: false });
-lbStage.addEventListener("pointerdown", e => {
-  try { lbStage.setPointerCapture(e.pointerId); } catch { /* не критично */ }
-  lb.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  lb.moved = false;
-  if (lb.pointers.size === 2) {
-    const [a, b] = [...lb.pointers.values()];
-    lb.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), s: lb.s };
-  } else {
-    lb.drag = { x: e.clientX, y: e.clientY, tx: lb.tx, ty: lb.ty, startX: e.clientX };
-  }
-});
-lbStage.addEventListener("pointermove", e => {
-  if (!lb.pointers.has(e.pointerId)) {
-    // мышь без нажатия: при увеличении фото «следует» за курсором
-    if (e.pointerType === "mouse" && lb.s > 1.01) {
-      const r = lbStage.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width * 2 - 1, ny = (e.clientY - r.top) / r.height * 2 - 1;
-      const maxX = Math.max(0, (lbImg.offsetWidth * lb.s - r.width) / 2), maxY = Math.max(0, (lbImg.offsetHeight * lb.s - r.height) / 2);
-      lb.tx = -nx * maxX; lb.ty = -ny * maxY;
-      applyZoom(false);
-    }
-    return;
-  }
-  lb.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (lb.pinch && lb.pointers.size === 2) {
-    const [a, b] = [...lb.pointers.values()];
-    const dist = Math.hypot(a.x - b.x, a.y - b.y);
-    zoomAt(lb.pinch.s * dist / lb.pinch.dist, (a.x + b.x) / 2, (a.y + b.y) / 2, false);
-    lb.moved = true;
-    return;
-  }
-  if (lb.drag) {
-    const dx = e.clientX - lb.drag.x, dy = e.clientY - lb.drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 6) lb.moved = true;
-    if (lb.s > 1.01) { lb.tx = lb.drag.tx + dx; lb.ty = lb.drag.ty + dy; applyZoom(false); }
-  }
-});
-function endPointer(e) {
-  if (!lb.pointers.has(e.pointerId)) return;
-  lb.pointers.delete(e.pointerId);
-  if (lb.pointers.size < 2) lb.pinch = null;
-  if (lb.drag && lb.pointers.size === 0) {
-    const dx = e.clientX - lb.drag.startX;
-    if (lb.s <= 1.01 && Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);   // свайп — следующее фото
-    else if (!lb.moved && e.type === "pointerup") {
-      const now = Date.now();
-      const isTouch = e.pointerType !== "mouse";
-      if (!isTouch || now - lb.lastTap < 320) {
-        // клик мышью или двойное касание — приблизить / вернуть
-        if (lb.s > 1.01) { lb.s = 1; lb.tx = 0; lb.ty = 0; applyZoom(true); }
-        else zoomAt(2.5, e.clientX, e.clientY, true);
-        lb.lastTap = 0;
-      } else lb.lastTap = now;
-    }
-    lb.drag = null;
-  }
-}
-lbStage.addEventListener("pointerup", endPointer);
-lbStage.addEventListener("pointercancel", endPointer);
-$("#lb-prev").addEventListener("click", () => stepLightbox(-1));
-$("#lb-next").addEventListener("click", () => stepLightbox(1));
-$("#lb-zoom-in").addEventListener("click", () => zoomCenter(1.6));
-$("#lb-zoom-out").addEventListener("click", () => zoomCenter(1 / 1.6));
-lightbox.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
-  if (e.key === "+" || e.key === "=") zoomCenter(1.6);
-  if (e.key === "-") zoomCenter(1 / 1.6);
-});
-lightbox.addEventListener("close", () => { resetZoom(); lb.pointers.clear(); });
-addEventListener("resize", () => { if (lightbox.open) applyZoom(false); });
 
 /* ---------- корзина ---------- */
 function saveCart() {
