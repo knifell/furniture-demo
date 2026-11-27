@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
+  <meta name="theme-color" content="#f3ece1">
   <meta name="description" content="Жайлуу Үй — Ноокат үчүн кыргызча жана орусча эмерек каталогу.">
   <title>Жайлуу Үй — Эмерек каталогу</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./assets/fonts/Lora.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=2">
   <script defer src="./shop.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -42,6 +43,7 @@
         <img src="./assets/hero.jpg" width="1536" height="1024" fetchpriority="high" alt="" data-alt="heroAlt">
       </div>
     </section>
+    <div class="ornament shell" aria-hidden="true"></div>
     <section class="catalog shell" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div><h2 id="catalog-title" tabindex="-1" data-i="catalogTitle">Эмеректер</h2><p data-i="catalogText">Конок бөлмөсүнөн уктоочу бөлмөгө чейин.</p></div>
