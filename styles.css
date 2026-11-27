@@ -400,3 +400,10 @@ dialog::backdrop { background: #12121273; backdrop-filter: blur(6px); }
 }
 .credit { font-weight: 700; color: var(--accent); }
 .credit:hover { text-decoration: underline; }
+
+/* Удобство на телефоне */
+.credit { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) {
+  .languages button { min-height: 40px; min-width: 42px; }
+  .tab { font-size: .74rem; }
+}
