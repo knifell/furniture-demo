@@ -6,11 +6,11 @@ const strings = {
     navRooms: "Түрлөрү", navHow: "Буйрутма", navFaq: "Суроолор",
     heroTitle: "Үйүңүзгө жылуулук кошкон эмеректер.",
     heroText: "Ноокат үчүн диван, керебет, шкаф жана үстөлдөр. Буйрутма — WhatsApp аркылуу.",
-    heroAlt: "Терезесинен тоолор көрүнгөн, диван жана жыгач үстөл коюлган конок бөлмө",
+    heroAlt: "Кечки жарыкта жумшак диван жана чырак",
     browse: "Каталогду көрүү", catalogTitle: "Бардык эмеректер", catalogText: "Конок бөлмөсүнөн уктоочу бөлмөгө чейин.",
     roomsTitle: "Эмнени издеп жатасыз?",
-    category: "Эмеректин түрү", all: "Баары", sofas: "Дивандар", beds: "Керебеттер", wardrobes: "Шкафтар", tables: "Үстөлдөр",
-    sofasOne: "Диван", bedsOne: "Керебет", wardrobesOne: "Шкаф", tablesOne: "Үстөл",
+    category: "Эмеректин түрү", all: "Баары", sofas: "Дивандар", beds: "Керебеттер", armchairs: "Креслолор", wardrobes: "Шкафтар", tables: "Үстөлдөр",
+    sofasOne: "Диван", armchairsOne: "Кресло", bedsOne: "Керебет", wardrobesOne: "Шкаф", tablesOne: "Үстөл",
     search: "Аталышы боюнча издөө", searchPlaceholder: "Аталышы боюнча…", sort: "Иреттөө", defaultSort: "Иреттөө",
     asc: "Арзандан кымбатка", desc: "Кымбаттан арзанга", count: n => `${n} товар`,
     noResults: "Эч нерсе табылган жок", tryAgain: "Башка аталыш менен издеп көрүңүз же чыпкаларды тазалаңыз.",
@@ -42,11 +42,11 @@ const strings = {
     navRooms: "Разделы", navHow: "Как заказать", navFaq: "Вопросы",
     heroTitle: "Мебель, с которой дома теплее.",
     heroText: "Диваны, кровати, шкафы и столы для Нооката. Заказ — через WhatsApp.",
-    heroAlt: "Гостиная с диваном и деревянным столом, за окном видны горы",
+    heroAlt: "Мягкий диван и лампа в вечернем свете",
     browse: "Смотреть каталог", catalogTitle: "Вся мебель", catalogText: "От гостиной до спальни.",
     roomsTitle: "Что вы ищете?",
-    category: "Категория мебели", all: "Всё", sofas: "Диваны", beds: "Кровати", wardrobes: "Шкафы", tables: "Столы",
-    sofasOne: "Диван", bedsOne: "Кровать", wardrobesOne: "Шкаф", tablesOne: "Стол",
+    category: "Категория мебели", all: "Всё", sofas: "Диваны", beds: "Кровати", armchairs: "Кресла", wardrobes: "Шкафы", tables: "Столы",
+    sofasOne: "Диван", armchairsOne: "Кресло", bedsOne: "Кровать", wardrobesOne: "Шкаф", tablesOne: "Стол",
     search: "Поиск по названию", searchPlaceholder: "Поиск по названию…", sort: "Сортировка", defaultSort: "Сортировка",
     asc: "Сначала дешевле", desc: "Сначала дороже",
     count: n => `${n} ${{one: "товар", few: "товара", many: "товаров"}[new Intl.PluralRules("ru").select(n)]}`,
@@ -178,11 +178,11 @@ function setLanguage(next) {
 }
 
 function renderHeroProduct() {
-  const product = catalog.get("arsa") ?? shop.products[0];
+  const product = catalog.get("jashyl") ?? shop.products[0];
   const hero = $("#hero-product");
   const copy = node("span", "hero-product-copy");
   copy.append(node("span", "hero-product-name", productName(product)), node("span", "hero-product-price", price(product.price)));
-  hero.replaceChildren(image(product.images[0], "", 72), copy, icon("i-arrow"));
+  hero.replaceChildren(image(product.cover, "", 72), copy, icon("i-arrow"));
   hero.setAttribute("aria-label", t.view(productName(product)));
   hero.onclick = () => openProduct(product);
 }
@@ -205,7 +205,7 @@ function renderRooms() {
     label.append(node("span", "room-name", t[key]), node("span", "room-count", t.count(items.length)));
     const arrow = node("span", "room-arrow");
     arrow.append(icon("i-arrow"));
-    tile.append(image(items[0].images[0], "", 600, true), label, arrow);
+    tile.append(image(items[0].cover, "", 600, true), label, arrow);
     return tile;
   }));
 }
@@ -239,7 +239,7 @@ function createCard(product, index) {
   card.style.setProperty("--i", index % 6);
   const view = button("", "card-view", t.view(name), () => openProduct(product));
   const media = node("span", "card-media");
-  const main = image(product.images[0], "", 600, true);
+  const main = image(product.cover, "", 600, true);
   const second = image(product.images[1] ?? product.images[0], "", 600, true);
   second.className = "card-alt";
   media.append(main, second);
@@ -319,7 +319,7 @@ function renderProduct() {
     const list = node("div", "similar-list");
     similar.forEach(item => {
       const card = button("", "similar-card", t.view(productName(item)), () => openProduct(item));
-      card.append(image(item.images[0], "", 300, true), node("span", "similar-name", item[language][0]), node("span", "money", price(item.price)));
+      card.append(image(item.cover, "", 300, true), node("span", "similar-name", item[language][0]), node("span", "money", price(item.price)));
       list.append(card);
     });
     more.append(list);
@@ -380,7 +380,7 @@ function cartRow(product, quantity) {
     () => changeQuantity(product.id, quantity + 1, "plus"),
     quantity === 1, quantity === maxQuantity), node("p", "money", price(product.price * quantity)));
   copy.append(top, node("p", "cart-unit", `${price(product.price)} / ${t.unit}`), bottom);
-  row.append(image(product.images[0], "", 160), copy);
+  row.append(image(product.cover, "", 160), copy);
   return row;
 }
 
