@@ -7,9 +7,9 @@
   <meta name="description" content="Жайлуу Үй — Ноокат үчүн кыргызча жана орусча эмерек каталогу.">
   <title>Жайлуу Үй — Эмерек каталогу</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script defer src="./shop.js?v=5"></script>
-  <script defer src="./app.js?v=5"></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script defer src="./shop.js?v=6"></script>
+  <script defer src="./app.js?v=6"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -27,6 +27,10 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2"/></symbol>
   </svg>
   <a class="skip" href="#main" data-i="skip">Мазмунга өтүү</a>
 
@@ -137,6 +141,22 @@
     <div class="sheet-scroll" id="product-detail"></div>
     <div class="sheet-bar" id="product-bar"></div>
     <button class="close-x" type="button" data-close data-label="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </dialog>
+
+  <!-- Просмотр фото на весь экран -->
+  <dialog id="lightbox" class="lightbox" aria-label="Фото">
+    <div class="lb-top">
+      <div class="lb-info"><span id="lb-caption"></span><span id="lb-count" class="lb-count"></span></div>
+      <div class="lb-tools">
+        <button type="button" class="lb-btn" id="lb-zoom-out" data-label="zoomOut"><svg class="ic" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
+        <button type="button" class="lb-btn" id="lb-zoom-in" data-label="zoomIn"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+        <button type="button" class="lb-btn" data-close data-label="close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div>
+    <button type="button" class="lb-btn lb-nav lb-prev" id="lb-prev" data-label="prev"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button type="button" class="lb-btn lb-nav lb-next" id="lb-next" data-label="next"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <div class="lb-thumbs" id="lb-thumbs"></div>
   </dialog>
 
   <!-- Корзина -->

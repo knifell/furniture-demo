@@ -1,25 +1,32 @@
 # Источники фотографий
 
 Все фото — с [Pexels](https://www.pexels.com), бесплатная лицензия: https://www.pexels.com/license/
-Фото обрезаны и сжаты в WebP. Мебель на фото не является реальным товаром магазина: это учебный каталог.
+Фото обрезаны и сжаты в WebP. «Другой ракурс» — это соседний кадр той же фотосессии.
+«Крупный план» и «Материал крупно» вырезаны из того же снимка.
+Мебель на фото не является реальным товаром магазина: это учебный каталог, цены и размеры условные.
 
-| Файл | Фото на Pexels |
+| Товар | Фото на Pexels (первое — главное) |
 |---|---|
-| hero | https://www.pexels.com/photo/36363111/ |
-| arsa | https://www.pexels.com/photo/6958125/ |
-| salkyn | https://www.pexels.com/photo/19966793/ |
-| bulut | https://www.pexels.com/photo/27383726/ |
-| kerben | https://www.pexels.com/photo/7018406/ |
-| jashyl | https://www.pexels.com/photo/11989272/ |
-| bakcha | https://www.pexels.com/photo/18449688/ |
-| ay | https://www.pexels.com/photo/6782567/ |
-| tun | https://www.pexels.com/photo/12277279/ |
-| zaitun | https://www.pexels.com/photo/18738881/ |
-| kok | https://www.pexels.com/photo/6987719/ |
-| eman | https://www.pexels.com/photo/7005283/ |
-| kyr | https://www.pexels.com/photo/6580395/ |
-| akbulut | https://www.pexels.com/photo/9646754/ |
-| bereke | https://www.pexels.com/photo/8113036/ |
-| dastorkon | https://www.pexels.com/photo/4044798/ |
-| tash | https://www.pexels.com/photo/19991831/ |
-| tegerek | https://www.pexels.com/photo/5997986/ |
+| zumurut | 4846097, 4846087 |
+| arsa | 6958125, 6958126, 6958127 |
+| dobo | 6958130, 6958132, 6958137, 6958149 |
+| kerben | 7018400, 7018406, 7018402 |
+| salkyn | 19966793 |
+| jashyl | 11989272, 11989273 |
+| asman | 6958131, 6958135 |
+| gul | 4846101, 4846086 |
+| bakcha | 18449688, 18449689 |
+| kok | 6987721, 6987719, 6987725, 6987724 |
+| tun | 12277279, 12277281 |
+| ay | 6782567, 6782568 |
+| kol | 6958138, 6958136 |
+| zaitun | 18738881, 18738880 |
+| kyr | 6580395, 6580394, 6580389 |
+| eman | 7005283, 7005285 |
+| akbulut | 9646754 |
+| bereke | 8113036, 8113038, 8113034 |
+| dastorkon | 4044798, 4044795 |
+| tash | 19991831 |
+| tegerek | 5997986 |
+
+Ссылка на любое фото: `https://www.pexels.com/photo/<номер>/`
